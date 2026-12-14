@@ -1,6 +1,6 @@
 # Frozen DINOv3 Features for Bone Tumor Segmentation
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/<USERNAME>/bone-tumor-seg-dinov3/blob/main/notebooks/BoneTumorSeg_DINOv3.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/masterth21/bone-tumor-seg-dinov3/blob/main/notebooks/BoneTumorSeg_DINOv3.ipynb)
 
 Bài tập lớn môn Thị giác máy tính: phân đoạn u xương trên ảnh X-quang (dataset **BTXRD**) bằng encoder **đóng băng**, chỉ huấn luyện neck + decoder.
 So sánh 3 encoder dùng chung một decoder kiểu U-Net: **ResNet34** (ImageNet), **DINOv2 ViT-S/14** và **DINOv3 ViT-S/16** (tự giám sát).

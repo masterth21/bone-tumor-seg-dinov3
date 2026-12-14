@@ -1,0 +1,14 @@
+# Colab đã có sẵn torch/torchvision; chạy cục bộ thì cài torch bản CUDA phù hợp trước
+torch>=2.1
+torchvision>=0.16
+transformers>=4.56   # cần >= 4.56 để có DINOv3
+huggingface_hub
+datasets             # chỉ cần khi DATA_SOURCE = 'hf'
+albumentations
+opencv-python-headless
+numpy
+pandas
+scikit-learn
+matplotlib
+openpyxl
+tabulate

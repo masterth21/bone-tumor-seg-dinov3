@@ -1,0 +1,32 @@
+# Dữ liệu, cache, kết quả chạy (không đưa lên GitHub)
+BTXRD/
+BTXRD_v2/
+data/
+cache/
+BTL_DINOv3/
+*.zip
+
+# Trọng số
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+
+# Bí mật
+.env
+*.token
+hf_token*
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Office / hệ điều hành
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini

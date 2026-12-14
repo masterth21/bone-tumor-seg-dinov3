@@ -1,0 +1,15 @@
+name,group,encoder,freeze,img_size,tokens,lr,loss,vit_layers,params_total_M,params_train_M,test_dice,test_iou,test_precision,test_recall,dice_benign,dice_malignant,val_dice,best_epoch,train_time_min,fps,peak_mem_GB,include_normal,epochs_run,test_dice_std
+A3_last_layer,layers,dinov3_s,True,384,576.0,0.001,bce_dice,last,25.1,3.5,0.5138,0.4043,0.5338,0.5981,0.4776,0.6763,0.5223,28,10.0,50.1,1.18,False,30,0.3164
+A3_last_layer_v2,layers,dinov2_s,True,384,729.0,0.001,bce_dice,last,25.56,3.5,0.5494,0.4334,0.5541,0.6417,0.5131,0.7127,0.542,26,9.7,45.0,1.2,False,30,0.3021
+A2_loss_bce,loss,dinov3_s,True,384,576.0,0.001,bce,multi,25.1,3.5,0.5012,0.407,0.5348,0.5448,0.455,0.7087,0.5209,21,9.2,52.7,1.02,False,29,0.3545
+A2_loss_dice,loss,dinov3_s,True,384,576.0,0.001,dice,multi,25.1,3.5,0.5576,0.4407,0.5889,0.6247,0.5163,0.7428,0.5596,23,9.4,53.1,1.11,False,30,0.2977
+A2_loss_focal,loss,dinov3_s,True,384,576.0,0.001,focal_dice,multi,25.1,3.5,0.5973,0.4842,0.6353,0.6344,0.5639,0.7472,0.5942,26,9.8,51.1,1.11,False,30,0.3006
+A1_lr1e-4,lr,dinov3_s,True,384,576.0,0.0001,bce_dice,multi,25.1,3.5,0.5387,0.4301,0.5081,0.6946,0.4917,0.7496,0.5403,26,9.5,52.5,0.93,False,30,0.3189
+A1_lr3e-3,lr,dinov3_s,True,384,576.0,0.003,bce_dice,multi,25.1,3.5,0.5998,0.4843,0.6178,0.6534,0.5668,0.7478,0.5851,24,9.6,52.1,1.02,False,30,0.2965
+E0_resnet34_finetune,main,resnet34,False,384,,0.0001,bce_dice,-,24.77,24.77,0.6009,0.4995,0.5803,0.724,0.5572,0.7971,0.6019,28,12.9,86.6,1.73,False,30,0.3258
+E1_resnet34_frozen,main,resnet34,True,384,,0.001,bce_dice,-,24.77,3.48,0.5659,0.4614,0.6331,0.5905,0.5466,0.6526,0.5645,22,8.7,84.5,0.84,False,30,0.3262
+E2_dinov2_s_frozen,main,dinov2_s,True,384,729.0,0.001,bce_dice,multi,25.56,3.5,0.6031,0.488,0.6254,0.6484,0.5646,0.7763,0.5912,26,9.7,46.2,0.86,False,30,0.2968
+E3_dinov3_s_frozen,main,dinov3_s,True,384,576.0,0.001,bce_dice,multi,25.1,3.5,0.5788,0.4642,0.5913,0.653,0.5441,0.7348,0.5818,21,9.3,51.4,0.93,False,29,0.3022
+A6_with_normal,normal,dinov3_s,True,384,576.0,0.001,bce_dice,multi,25.1,3.5,0.5948,0.4812,0.6099,0.6594,0.5622,0.7409,0.5943,24,10.0,51.2,0.83,True,30,0.3016
+A4_img256,tokens,dinov3_s,True,256,256.0,0.001,bce_dice,multi,25.1,3.5,0.5237,0.4149,0.5623,0.5639,0.4816,0.7128,0.535,26,5.1,65.1,0.92,False,30,0.3196
+A4_img512,tokens,dinov3_s,True,512,1024.0,0.001,bce_dice,multi,25.1,3.5,0.615,0.5006,0.6533,0.6553,0.5899,0.7279,0.6201,23,18.8,27.0,1.8,False,30,0.2929

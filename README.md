@@ -18,6 +18,8 @@ So sánh 3 encoder dùng chung một decoder kiểu U-Net: **ResNet34** (ImageNe
 │   └── results_summary.xlsx
 ├── figures/
 │   ├── architecture.png            # sơ đồ kiến trúc
+│   ├── encoders.png                # cấu trúc ResNet34 và ViT-S
+│   ├── neck_decoder.png            # chi tiết neck + decoder
 │   └── results_dice.png            # biểu đồ Test Dice
 ├── docs/
 │   └── BaoCao_BTL.docx             # báo cáo
@@ -43,8 +45,11 @@ results_summary.csv / .xlsx
 - **Neck:** conv1×1 + BN + ReLU về [64, 128, 256, 512] kênh, nội suy về stride 4/8/16/32 (simple feature pyramid).
 - **Decoder:** U-Net (upsample + skip + 2×Conv-BN-ReLU), ra 1 kênh logit.
 - **Loss:** BCE + Dice. **Metric:** Dice, IoU, Precision, Recall (trung bình theo ảnh), FPS, số tham số.
+- **Dữ liệu:** bộ chia có sẵn `BTXRD_v2/Split_full` (70/15/15), chỉ giữ 1.867 ảnh có u (1.307/280/280). Ảnh bình thường không dùng vì Dice không có ý nghĩa trên ảnh không có u.
 - **Mặc định:** ảnh 384×384, batch 8, AdamW lr 1e-3, cosine, 30 epoch, early stopping 8, seed 42.
 - Số tham số train được: khoảng **3,5M** cho mọi encoder đóng băng (so với 24,8M khi fine-tune ResNet34).
+
+Hình chi tiết từng lớp: [encoder](figures/encoders.png) và [neck + decoder](figures/neck_decoder.png). Công thức loss (BCE, Dice, Focal) viết đầy đủ ở mục 3.4 của [báo cáo](docs/BaoCao_BTL.docx).
 
 ## Cách chạy (Google Colab)
 
@@ -83,27 +88,27 @@ Khi đóng băng encoder, cả DINOv2 và DINOv3 đều hơn ResNet34 (0,603 và
 
 ![Test Dice](figures/results_dice.png)
 
-### Ablation (encoder DINOv3 ViT-S/16 đóng băng, mốc E3 = 0,579)
+### Ablation (encoder DINOv3 ViT-S/16 đóng băng, mốc E3)
 
-| Nhóm | Thí nghiệm | Thay đổi | Dice | Δ so với E3 |
-|---|---|---|--:|--:|
-| Learning rate | A1 | lr 1e-4 | 0,539 | −0,040 |
-| | A1 | lr 3e-3 | 0,600 | +0,021 |
-| Loss | A2 | BCE | 0,501 | −0,078 |
-| | A2 | Dice | 0,558 | −0,021 |
-| | A2 | Focal + Dice | 0,597 | +0,018 |
-| Tầng đặc trưng | A3 | chỉ tầng cuối (DINOv3) | 0,514 | −0,065 |
-| | A3 | chỉ tầng cuối (DINOv2) | 0,549 | −0,054 so với E2 |
-| Kích thước ảnh / số token | A4 | 256 px (256 token) | 0,524 | −0,055 |
-| | A4 | **512 px (1024 token)** | **0,615** | **+0,036** |
-| Ảnh bình thường | A6 | thêm ảnh không có u vào train | 0,595 | +0,016 |
+Mỗi cấu hình được chạy hai lần. Bảng ghi Dice của lần 1 (`results/results_summary.csv`); lần 2 là output đang lưu trong notebook. Δ tính theo điểm %, so với mốc của chính lần chạy đó (lần 1: E3 = 0,579; lần 2: E3 = 0,594).
+
+| Nhóm | Thí nghiệm | Thay đổi | Dice (lần 1) | Δ lần 1 | Δ lần 2 |
+|---|---|---|--:|--:|--:|
+| Learning rate | A1 | lr 1e-4 | 0,539 | −4,0 | −5,8 |
+| | A1 | lr 3e-3 | 0,600 | +2,1 | −1,8 |
+| Loss | A2 | BCE | 0,501 | −7,8 | −8,5 |
+| | A2 | Dice | 0,558 | −2,1 | −2,6 |
+| | A2 | Focal + Dice | 0,597 | +1,9 | −0,9 |
+| Tầng đặc trưng | A3 | chỉ tầng cuối (DINOv3) | 0,514 | −6,5 | −8,5 |
+| | A3 | chỉ tầng cuối (DINOv2, so với E2) | 0,549 | −5,4 | −5,5 |
+| Số token | A4 | 256 px (256 token) | 0,524 | −5,5 | −7,2 |
+| | A4 | 512 px (1.024 token) | 0,615 | +3,6 | +0,7 |
 
 Nhận xét nhanh:
-- **Độ phân giải là yếu tố lớn nhất.** Ảnh 512 cho Dice cao nhất (0,615) nhưng train lâu gấp 2 lần (18,8 so với 9,3 phút) và FPS giảm còn khoảng một nửa (27 so với 51).
-- **Đặc trưng nhiều tầng** quan trọng: chỉ dùng tầng cuối làm giảm Dice khoảng 0,05–0,07 với cả DINOv2 lẫn DINOv3.
-- **Loss:** chỉ dùng BCE kém nhất vì vùng u nhỏ, mất cân bằng lớp. Có thành phần Dice thì tốt hơn rõ.
-- lr 1e-3 đến 3e-3 phù hợp khi chỉ train decoder; lr 1e-4 hội tụ chậm.
-- Thí nghiệm A5 (ViT-B) chưa chạy vì giới hạn GPU.
+- Ba yếu tố cho kết quả giống nhau ở cả hai lần chạy: dùng đặc trưng nhiều tầng (chỉ tầng cuối mất 5,4–8,5 điểm), có thành phần Dice trong loss (BCE thuần mất 7,8–8,5 điểm) và đủ số token (ảnh 256 mất 5,5–7,2 điểm).
+- lr 1e-4 kém ở cả hai lần vì chưa hội tụ sau 30 epoch.
+- Các thay đổi còn lại cho chênh lệch nhỏ hoặc không ổn định: lr 3e-3 và Focal + Dice đổi dấu giữa hai lần, Dice thuần kém mốc 2–3 điểm. Cùng một cấu hình chạy lại đã lệch tới 2,4 điểm, nên chưa kết luận được từ các chênh lệch nhỏ này. Ảnh 512 tốt hơn ở cả hai lần nhưng mức tăng không ổn định (+3,6 và +0,7), trong khi train lâu gấp 2 lần (18,8 so với 9,3 phút) và tốc độ suy luận còn khoảng một nửa (27 so với 51 ảnh/s).
+- A5 (ViT-B) chưa chạy vì giới hạn GPU. Dòng A6 (thêm ảnh bình thường) trong `results_summary.csv` không được dùng: tập test của lần chạy đó vẫn chỉ có 280 ảnh u và thời gian train không đổi, tức ảnh bình thường thực tế chưa được thêm vào.
 
 Phân tích chi tiết (failure cases, PCA đặc trưng DINOv2 và DINOv3, trade-off) nằm trong [báo cáo](docs/BaoCao_BTL.docx) và mục 10 của notebook.
 
